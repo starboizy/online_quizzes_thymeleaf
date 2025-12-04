@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html th:replace="~{_fragments/_layoutFile :: layout('Edit Quiz', ~{::div})}"
+      xmlns:th="http://www.thymeleaf.org">
+
+<div class="col-lg-9 col-md-8 col-12">
+  <div class="card border-0 shadow-sm mt-4">
+    <div class="card-body p-4">
+      <h3 class="mb-4 text-center">Edit Quiz</h3>
+
+      <form th:object="${quizDto}" th:action="@{'/quizzes/' + ${quizDto.id} + '/edit'}" method="post" >
+        <!-- Title -->
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" th:field="*{title}" class="form-control" id="title" placeholder="Quiz Title">
+          <div class="text-danger" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea th:field="*{description}" class="form-control" id="description" rows="3"
+                    placeholder="Enter description"></textarea>
+          <div class="text-danger" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+        </div>
+
+        <!-- Category -->
+        <div class="mb-3">
+          <label for="category" class="form-label">Category</label>
+          <input type="text" th:field="*{category}" class="form-control" id="category"
+                 placeholder="Enter category">
+          <div class="text-danger" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+        </div>
+
+        <!-- Time Limit -->
+        <div class="mb-3">
+          <label for="timeLimit" class="form-label">Time Limit (min)</label>
+          <input type="number" th:field="*{timeLimit}" class="form-control" id="timeLimit">
+          <div class="text-danger" th:if="${#fields.hasErrors('timeLimit')}" th:errors="*{timeLimit}"></div>
+        </div>
+        <input type="hidden" th:field="*{createdAt}" />
+        <!-- Submit -->
+        <div class="text-center">
+          <button type="submit" class="btn btn-warning px-4">Update Quiz</button>
+          <a th:href="@{/quizzes/theQuizzes}" class="btn btn-secondary ms-2">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+</html>

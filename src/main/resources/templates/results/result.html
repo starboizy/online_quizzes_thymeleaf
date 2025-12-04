@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Quiz Result</title>
+  <link th:href="@{/assets/css/quiz.css}" rel="stylesheet" />
+  <style>
+
+    .card {
+      max-width: 500px;
+      max-width: 500px;
+      margin: 3rem auto;
+      background: #6c7894;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      padding: 2rem;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #343a40;
+    }
+
+    .card h2 {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .card p {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .passed-yes {
+      color: #198754; /* jeshile */
+      font-weight: 700;
+    }
+
+    .passed-no {
+      color: #dc3545; /* kuqe */
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      margin-top: 2rem;
+      padding: 0.6rem 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      color: white;
+      background-color: #007bff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h2>Quiz Result</h2>
+
+  <p><strong>Score:</strong> <span th:text="${result.score}">0</span></p>
+  <p><strong>Correct Answers:</strong> <span th:text="${result.correctAnswers}">0</span></p>
+  <p><strong>Wrong Answers:</strong> <span th:text="${result.wrongAnswers}">0</span></p>
+  <p><strong>Passed:</strong>
+    <span th:classappend="${result.passed} ? 'passed-yes' : 'passed-no'"
+          th:text="${result.passed} ? 'Yes' : 'No'">No</span>
+  </p>
+
+  <a th:href="@{/quizzes/theQuizzes}" class="btn-primary">Back to Quizzes</a>
+</div>
+</body>
+</html>

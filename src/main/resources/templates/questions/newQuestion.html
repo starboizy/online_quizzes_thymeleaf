@@ -1,0 +1,58 @@
+!DOCTYPE html>
+<html th:replace="~{_fragments/_layoutFile :: layout('Create Question', ~{::div})}"
+    xmlns:th="http://www.thymeleaf.org">
+<div class="col-lg-9 col-md-8 col-12">
+
+    <!--    <link rel="stylesheet" th:href="@{/assets/css/quiz.css}"/>-->
+
+    <div class="card border-0 shadow-sm mt-4">
+        <div class="card-body p-4">
+            <h3 class="mb-4 text-center">Create New Quiz</h3>
+
+<form th:object="${questionDto}" th:action="@{/questions/new}" method="post" >
+
+    <!-- Zgjedhja e kuizit -->
+    <div class="mb-3">
+        <label for="quizId" class="form-label">Select Quiz</label>
+        <select class="form-select" th:field="*{quizId}" id="quizId" required>
+            <option value="" disabled selected>Select a quiz</option>
+            <option th:each="quiz : ${quizzes}" th:value="${quiz.id}" th:text="${quiz.title}"></option>
+        </select>
+        <div class="text-danger" th:if="${#fields.hasErrors('quizId')}" th:errors="*{quizId}"></div>
+    </div>
+
+    <!-- Teksti i pyetjes -->
+    <div class="mb-3">
+        <label for="text" class="form-label">Question Text</label>
+        <textarea class="form-control" th:field="*{text}" id="text" rows="3" placeholder="Enter question text"></textarea>
+        <div class="text-danger" th:if="${#fields.hasErrors('text')}" th:errors="*{text}"></div>
+    </div>
+
+    <!-- Tipi i pyetjes -->
+    <div class="mb-3">
+        <label for="questionType" class="form-label">Question Type</label>
+        <select class="form-select" th:field="*{questionType}" id="questionType">
+            <option value="" disabled selected>Select question type</option>
+            <option value="MULTIPLE_CHOICE">Multiple Choice</option>
+            <option value="TRUE_FALSE">True/False</option>
+        </select>
+        <div class="text-danger" th:if="${#fields.hasErrors('questionType')}" th:errors="*{questionType}"></div>
+    </div>
+
+    <!-- Pikët -->
+    <div class="mb-3">
+        <label for="points" class="form-label">Points</label>
+        <input type="number" step="0.1" min="0" th:field="*{points}" class="form-control" id="points" placeholder="Enter point value">
+        <div class="text-danger" th:if="${#fields.hasErrors('points')}" th:errors="*{points}"></div>
+    </div>
+
+    <!-- Submit -->
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary px-4">Save Question</button>
+        <a th:href="@{/}" class="btn btn-secondary ms-2">Cancel</a>
+    </div>
+</form>
+        </div>
+    </div>
+</div>
+</html>

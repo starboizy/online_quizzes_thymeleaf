@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_fragments/_layoutFile :: layout('Edit Choice', ~{::div})}">
+<div class="col-lg-9 col-md-8 col-2 ">
+    <link th:href="@{/assets/css/quiz.css}">
+    <div class="card border-0">
+        <div class="card-body p-10 ">
+            <div class="text-center">
+                <form th:object="${choiceDto}" method="post" th:action="@{'/choices/' + ${choiceDto.id} + '/edit'}">
+
+                    <div class="mb-3">
+                        <label for="choiceText" class="form-label">Choice Text</label>
+                        <input type="text" class="form-control" id="choiceText" th:field="*{text}" placeholder="Enter choice text" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Correct</label>
+                        <input type="checkbox" th:field="*{correct}" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="questionSelect" class="form-label">Select Question</label>
+                        <select class="form-select" id="questionSelect" th:field="*{questionId}" required>
+                            <option value="" disabled th:selected="${choiceDto.questionId == null}">-- Select a question --</option>
+                            <option th:each="q : ${questions}"
+                                    th:value="${q.id}"
+                                    th:text="${q.text}"
+                                    th:selected="${q.id == choiceDto.questionId}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Update Choice</button>
+                    <a th:href="@{/choices/list}" class="btn btn-secondary ms-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

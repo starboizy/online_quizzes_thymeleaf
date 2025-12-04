@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_fragments/_layoutFile :: layout('Questions List',~{::div})}">
+<div class="col-lg-9 col-md-8 col-2">
+    <link th:href="@{/assets/css/quiz.css}">
+
+    <div class="card border-0">
+        <div class="card-body p-10">
+            <h3 class="mb-4">All Questions</h3>
+
+            <a th:href="@{/questions/new}" class="btn btn-primary mb-3">Add New Question</a>
+
+            <table class="table table-bordered">
+                <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Text</th>
+                    <th>Type</th>
+                    <th>Points</th>
+                    <th>Quiz ID</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="question : ${questions}">
+                    <td th:text="${question.id}"></td>
+                    <td th:text="${question.text}"></td>
+                    <td th:text="${question.questionType}"></td>
+                    <td th:text="${question.points}"></td>
+                    <td th:text="${question.quizId}"></td>
+                    <td>
+                        <a th:href="@{'/questions/' + ${question.id} + '/edit'}" class="btn btn-sm btn-warning">Edit</a>
+                        <a th:href="@{'/questions/' + ${question.id} + '/delete'}" class="btn btn-sm btn-danger ms-1">Delete</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <a th:href="@{/}" class="btn btn-secondary mt-3">Back to Home</a>
+        </div>
+    </div>
+</div>
+</html>

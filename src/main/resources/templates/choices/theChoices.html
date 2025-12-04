@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_fragments/_layoutFile :: layout('Choices List', ~{::div})}">
+<div class="col-lg-9 col-md-8 col-2">
+  <link th:href="@{/assets/css/quiz.css}">
+
+  <div class="card border-0">
+    <div class="card-body p-10">
+      <h3 class="mb-4">All Choices</h3>
+
+      <a th:href="@{/choices/new}" class="btn btn-primary mb-3">Add New Choice</a>
+
+      <table class="table table-bordered">
+        <thead>
+        <tr>
+          <th>Choice Text</th>
+          <th>Correct</th>
+          <th>Question</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="choice : ${choices}">
+          <td th:text="${choice.text}"></td>
+          <td>
+            <span th:if="${choice.correct}" class="text-success">Correct</span>
+            <span th:if="${!choice.correct}" class="text-danger">Incorrect</span>
+          </td>
+          <td>
+            <!-- Gjen pyetjen përmes questionId -->
+            <span th:text="${questionTexts[choice.questionId]} ?: 'Unknown'"></span>
+
+          <td>
+            <a th:href="@{/choices/{id}/edit(id=${choice.id})}" class="btn btn-sm btn-warning">Edit</a>
+            <a th:href="@{/choices/{id}/delete(id=${choice.id})}" class="btn btn-sm btn-danger">Delete</a>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+      <a th:href="@{/}" class="btn btn-secondary mt-3">Back to Home</a>
+    </div>
+  </div>
+</div>
+</html>

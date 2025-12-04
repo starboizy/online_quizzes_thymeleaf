@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_fragments/_layoutFile :: layout('Start Quiz', ~{::div})}">
+
+<div class="col-lg-9 col-md-8 col-2">
+    <link th:href="@{/assets/css/quiz.css}">
+
+    <div class="card border-0">
+        <div class="card-body p-10">
+            <h3 class="mb-4" th:text="'Quiz: ' + ${quiz.title}">Quiz Title</h3>
+
+            <p><strong>Description:</strong> <span th:text="${quiz.description}">Quiz description</span></p>
+            <p><strong>Number of Questions:</strong> <span th:text="${questions.size()}">0</span></p>
+
+            <hr>
+
+            <form th:action="@{'/results/submit/' + ${quiz.id}}" method="post">
+
+                <div th:each="question, stat : ${questions}" class="mb-4">
+                    <h5 th:text="'Q' + ${stat.index + 1} + '. ' + ${question.text}">Question</h5>
+                    <p><strong>Type:</strong> <span th:text="${question.questionType}">Type</span></p>
+                    <p><strong>Points:</strong> <span th:text="${question.points}">0</span></p>
+
+                    <ul class="list-group mb-3">
+                        <li th:each="choice : ${choicesMap[question.id]}"
+                            class="list-group-item d-flex justify-content-between align-items-center">
+
+                            <label class="form-check-label w-100">
+                                <!-- MULTIPLE_ANSWER - checkbox -->
+
+
+                                <!-- MULTIPLE_CHOICE - radio -->
+                                <input class="form-check-input me-2" type="checkbox"
+                                       th:if="${question.questionType.name() == 'MULTIPLE_CHOICE'}"
+                                       th:name="${'answers[' + question.id + ']'}"
+                                       th:value="${choice.id}" >
+
+                                <!-- TRUE_FALSE - radio -->
+                                <input class="form-check-input me-2" type="radio"
+                                       th:if="${question.questionType.name() == 'TRUE_FALSE'}"
+                                       th:name="${'answers[' + question.id + ']'}"
+                                       th:value="${choice.id}" required>
+
+                                <span th:text="${choice.text}">Choice</span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-3">Submit Quiz</button>
+                <a th:href="@{/quizzes/theQuizzes}" class="btn btn-secondary mt-3 ms-2">Cancel</a>
+            </form>
+
+        </div>
+    </div>
+</div>
+</html>

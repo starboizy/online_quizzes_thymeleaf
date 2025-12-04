@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html th:replace="~{_fragments/_layoutFile :: layout('Delete Quiz', ~{::div})}"
+      xmlns:th="http://www.thymeleaf.org">
+
+<div class="col-lg-9 col-md-8 col-12">
+    <div class="card border-0 shadow-sm mt-4">
+        <div class="card-body p-4 text-center">
+            <h3>Are you sure you want to delete this quiz?</h3>
+
+            <p><strong th:text="${quiz.title}"></strong></p>
+            <form th:action="@{'/quizzes/' + ${quiz.id} + '/delete'}" method="post">
+                <button class="btn btn-danger">Yes, Delete</button>
+                <a th:href="@{/quizzes/theQuizzes}" class="btn btn-secondary ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+</html>

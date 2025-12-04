@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html th:replace="~{_fragments/_layoutFile :: layout('Edit Question',~{::div})}"
+      xmlns:th="http://www.thymeleaf.org">
+<div class="col-lg-9 col-md-8 col-2">
+  <div class="card-body p-4">
+    <h3 class="mb-4">Edit Question</h3>
+    <form th:object="${questionDto}" th:action="@{'/questions/' + ${questionDto.id} + '/edit'}" method="post">
+
+      <div class="mb-3">
+        <label for="text" class="form-label">Question Text</label>
+        <textarea class="form-control" id="text" th:field="*{text}" rows="3"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="questionType" class="form-label">Question Type</label>
+        <select class="form-select" id="questionType" th:field="*{questionType}">
+          <option value="MULTIPLE_CHOICE">Multiple Choice</option>
+          <option value="TRUE_FALSE">True/False</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="points" class="form-label">Points</label>
+        <input type="number" class="form-control" id="points" th:field="*{points}" min="0" step="0.1">
+      </div>
+
+      <input type="hidden" th:field="*{quizId}" />
+
+      <button type="submit" class="btn btn-success">Update</button>
+      <a th:href="@{/questions}" class="btn btn-secondary ms-2">Back to List</a>
+    </form>
+  </div>
+</div>
+</html>

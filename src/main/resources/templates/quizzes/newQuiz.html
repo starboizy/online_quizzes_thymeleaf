@@ -1,0 +1,61 @@
+<html th:replace="~{_fragments/_layoutFile :: layout('Create Quiz', ~{::div})}"
+      xmlns:th="http://www.thymeleaf.org">
+
+<div class="col-lg-9 col-md-8 col-12">
+
+<!--    <link rel="stylesheet" th:href="@{/assets/css/quiz.css}"/>-->
+
+    <div class="card border-0 shadow-sm mt-4">
+        <div class="card-body p-4">
+            <h3 class="mb-4 text-center">Create New Quiz</h3>
+
+            <form th:object="${quizDto}"  th:action="@{/quizzes/newQuiz}" method="post">
+                <!-- Title -->
+                <div class="mb-3">
+                    <label for="title" class="form-label">Quiz Title</label>
+                    <input type="text" th:field="*{title}" id="title" class="form-control"
+                           placeholder="Enter the quiz title"/>
+                    <div class="text-danger" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea th:field="*{description}" id="description" class="form-control" rows="3"
+                              placeholder="Enter a short description"></textarea>
+                    <div class="text-danger" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <input type="text" th:field="*{category}" id="category" class="form-control"
+                           placeholder="Enter the quiz category"/>
+                    <div class="text-danger" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+                </div>
+
+                <!-- Time Limit -->
+                <div class="mb-3">
+                    <label for="timeLimit" class="form-label">Time Limit (minutes)</label>
+                    <input type="number" th:field="*{timeLimit}" id="timeLimit" class="form-control"
+                           placeholder="Enter the time limit"/>
+                    <div class="text-danger" th:if="${#fields.hasErrors('timeLimit')}" th:errors="*{timeLimit}"></div>
+                </div>
+                <input type="hidden" th:field="*{createdAt}" th:value="*{createdAt != null ? createdAt : #dates.createNow()}" />
+
+
+
+                <!-- Submit Button -->
+                <div class="text-center mt-4">
+                    <button th:type="submit" class="btn btn-primary px-4">Save Quiz</button>
+                    <a th:href="@{/}" class="btn btn-secondary ms-2">Cancel</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+</html>
+
+
